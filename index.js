@@ -74,7 +74,7 @@ document.addEventListener('keydown', function (event) {
       startNewGame()
     }
 
-    //add letter to incorrectLetters and reduce remaining guesses by 1
+    // Add letter to incorrectLetters and reduce remaining guesses by 1
   } else {
     incorrectLetters.push(letter)
     remainingGuesses--
@@ -87,7 +87,7 @@ document.addEventListener('keydown', function (event) {
       losses++
       lossesEl.textContent = losses
       previousWord = currentWord
-      //Move completed word to previous-word
+      // Move completed word to previous-word
       previousWordEl.textContent = previousWord
       startNewGame()
     }
