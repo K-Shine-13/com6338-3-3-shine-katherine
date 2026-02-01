@@ -12,7 +12,7 @@ var words = [
   'mango'
 ]
 
-// Vars for currentWord,  and arrays for displayedWord & incorrectLetters
+// Vars and arrays for displayedWord & incorrectLetters
 var currentWord = ''
 var displayedWord = []
 var incorrectLetters = []
@@ -21,6 +21,7 @@ var wins = 0
 var losses = 0
 var previousWord = ''
 
+// Element assignments
 var wordEl = document.getElementById('word-to-guess')
 var previousWordEl = document.getElementById('previous-word')
 var incorrectLettersEl = document.getElementById('incorrect-letters')
@@ -28,6 +29,7 @@ var remainingGuessesEl = document.getElementById('remaining-guesses')
 var winsEl = document.getElementById('wins')
 var lossesEl = document.getElementById('losses')
 
+// New Game function
 function startNewGame() {
   currentWord = words[Math.floor(Math.random() * words.length)]
   displayedWord = Array(currentWord.length).fill('_')
@@ -65,7 +67,7 @@ document.addEventListener('keydown', function (event) {
 
     wordEl.textContent = displayedWord.join('')
 
-    // Winning condition (increment Wins)
+    // Winning condition (increment Wins & restart new game round)
     if (!displayedWord.includes('_')) {
       wins++;
       winsEl.textContent = wins
@@ -82,7 +84,7 @@ document.addEventListener('keydown', function (event) {
     incorrectLettersEl.textContent = incorrectLetters.join(', ')
     remainingGuessesEl.textContent = remainingGuesses
 
-    // Losing condition (increment Losses)
+    // Losing condition (increment Losses & restart new game round)
     if (remainingGuesses === 0) {
       losses++
       lossesEl.textContent = losses
